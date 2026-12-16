@@ -66,7 +66,7 @@ composer config repositories.spinto path /absolute/path/to/spinto-php
 composer require "dayemsiddiqui/spinto-php:@dev"
 ```
 
-Follow the [installation guide](README.md#install-in-laravel) to select the reader and configure the gate. Keep the local path out of shared application configuration. For offline testing with PHP’s ZIP extension, run `composer bundle 0.3.0` from the package root to write a versioned Composer artifact under `build/`.
+Follow the [installation guide](README.md#install-in-laravel) to select the reader and configure the gate. Keep the local path out of shared application configuration. For offline testing with PHP’s ZIP extension, run `composer bundle 0.3.1` from the package root to write a versioned Composer artifact under `build/`.
 
 ## Send a change
 

@@ -1,4 +1,4 @@
-import type { ExecutionGraph, GraphNode } from '../../contracts/spinto';
+import type { Entry, ExecutionGraph, GraphNode } from '../../contracts/spinto';
 
 /**
  * Places the observed execution graph on a grid: one column per step in observed order, one lane
@@ -13,6 +13,13 @@ export const TERMINAL_HEIGHT = 36;
 export const COLUMN_GAP = 36;
 export const LANE_GAP = 12;
 export const PADDING = 12;
+
+/** Paint back to front. Leave room in the lane gap for the next card's selection ring. */
+export function retryStack(entry: Entry | undefined) {
+    if (entry?.kind !== 'step' || entry.tries <= 1) return null;
+
+    return { tries: entry.tries, offsets: entry.tries === 2 ? [4] : [7, 4] };
+}
 
 export interface PlacedNode {
     node: GraphNode;

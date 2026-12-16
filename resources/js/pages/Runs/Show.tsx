@@ -1,19 +1,20 @@
 import { Button, Callout, Heading, Modal, Text } from '../../kit';
 import { ArrowLeftIcon, ListBulletIcon, MagnifyingGlassIcon, PlayCircleIcon, RectangleGroupIcon } from '../../kit/icons';
 import { Head, usePage } from '@inertiajs/react';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { AttemptTree, RunDetail, SharedProps } from '../../contracts/spinto';
 import { ReadErrorCallout, type Outcome, type ReadError } from '../../components/admin';
 import { ExportControl } from '../../components/export/ExportControl';
 import { jobHref } from '../../components/jobs/links';
 import { AttemptWaterfall } from '../../components/traces/AttemptWaterfall';
 import { ClockInterval, ConnectionStatus, shorten, toneFor, useNow } from '../../components/ui';
+import { ExpandedGraph } from '../../components/visualization/ExpandedGraph';
 import { GraphList } from '../../components/visualization/GraphList';
 import { WorkflowGraph } from '../../components/visualization/WorkflowGraph';
 import { ImageMenu } from '../../components/visualization/export/ImageMenu';
 import { attemptTreeImage, graphImage, timelineImage } from '../../components/visualization/export/images';
 import { ExecutionTimeline } from '../../components/workflows/ExecutionTimeline';
-import { AsRead, ReplayControls } from '../../components/workflows/ReplayControls';
+import { AsRead, ReplayControls, usePlayback } from '../../components/workflows/ReplayControls';
 import { RunHeader } from '../../components/workflows/RunHeader';
 import { Inspector, InspectorHeading } from '../../components/workflows/inspector/Inspector';
 import { RunInspector } from '../../components/workflows/inspector/RunInspector';
@@ -98,7 +99,14 @@ function RunPage({
     // reads. Elapsed times ("so far") are as of the latest read, so the timeline and inspector get
     // every read; they re-render each second for relative times anyway, without remounting.
     const detail = live.detail!;
-    const { selected, select } = useSelection(initial);
+    const { selected, select: selectEntry } = useSelection(initial);
+    // Closing the split view on a phone keeps the selection without opening a second dialog.
+    const [panel, setPanel] = useState<'expanded' | 'sheet' | null>('sheet');
+    const expanded = panel === 'expanded';
+    const select = useCallback((id: string | null) => {
+        setPanel('sheet');
+        selectEntry(id);
+    }, [selectEntry]);
     const wide = useMediaQuery('(min-width: 1024px)', true);
     const reducedMotion = usePrefersReducedMotion();
     const unfinished = !hasEnded(fresh.run.status);
@@ -106,16 +114,53 @@ function RunPage({
     const [view, setView] = useState<'graph' | 'list'>('graph');
     // The moment a replay shows, or `null` for the run as read. The graph and timeline draw the run as it stood then.
     const [replayAt, setReplayAt] = useState<number | null>(null);
+    const playback = usePlayback();
     const replayed = useMemo(() => (replayAt === null ? null : runAt(detail, replayAt)), [detail, replayAt]);
     const drawn = replayed ?? detail;
     const runTone = toneFor(drawn.run.status);
+
+    const graphProps = {
+        graph: drawn.graph,
+        entries: drawn.entries,
+        runTone,
+        selected,
+        changed: replayed ? unchanged : live.transitions.entries,
+        onSelect: expanded ? selectEntry : select,
+        reducedMotion,
+    };
+    const actions = (
+        <>
+            <ImageMenu what="graph" label="execution graph" image={() => graphImage(detail)} down={() => graphImage(detail, 'down')} />
+            <Button
+                size="xs"
+                variant={replayed ? 'filled' : 'ghost'}
+                icon={PlayCircleIcon}
+                aria-pressed={replayed !== null}
+                onClick={() => {
+                    playback.setPlaying(false);
+                    setReplayAt(replayed ? null : replaySpan(detail).start);
+                }}
+            >
+                Replay
+            </Button>
+        </>
+    );
+    const replay = replayAt !== null && (
+        <ReplayControls detail={detail} at={replayAt} onMove={setReplayAt} reducedMotion={reducedMotion} playback={playback} compact={expanded} />
+    );
+    const inspector = (
+        <>
+            {replayed && <div className="mb-3"><AsRead /></div>}
+            <Inspector detail={fresh} selected={selected} onClose={() => selectEntry(null)} now={now} />
+        </>
+    );
 
     // Escape clears the selection from anywhere on the page, as it does inside the graph and timeline.
     useEffect(() => {
         const onKeyDown = (event: KeyboardEvent) => {
             const target = event.target as HTMLElement | null;
 
-            if (event.key !== 'Escape' || selected === null || target?.closest('input, textarea, select, [role="dialog"]')) return;
+            if (expanded || event.defaultPrevented || event.key !== 'Escape' || selected === null || target?.closest('input, textarea, select, [role="dialog"]')) return;
 
             select(null);
         };
@@ -123,7 +168,7 @@ function RunPage({
         document.addEventListener('keydown', onKeyDown);
 
         return () => document.removeEventListener('keydown', onKeyDown);
-    }, [selected, select]);
+    }, [expanded, selected, select]);
 
     return (
         <div className="w-full" data-run={detail.run.id}>
@@ -169,17 +214,8 @@ function RunPage({
                                     What ran, in the order the store recorded it. Stacked entries overlap in time or belong to the same parallel group.
                                 </Text>
                             </div>
-                            <div className="flex items-center gap-3">
-                                <ImageMenu what="graph" label="execution graph" image={() => graphImage(detail)} down={() => graphImage(detail, 'down')} />
-                                <Button
-                                    size="xs"
-                                    variant={replayed ? 'filled' : 'ghost'}
-                                    icon={PlayCircleIcon}
-                                    aria-pressed={replayed !== null}
-                                    onClick={() => setReplayAt(replayed ? null : replaySpan(detail).start)}
-                                >
-                                    Replay
-                                </Button>
+                            <div className="flex flex-wrap items-center gap-1 max-[385px]:[&_svg]:hidden max-sm:[&_button]:px-1.5 sm:gap-3">
+                                {!expanded && actions}
                                 <div className="flex items-center gap-1" role="group" aria-label="Show the execution as">
                                     <Button size="xs" variant={view === 'graph' ? 'filled' : 'ghost'} icon={RectangleGroupIcon} aria-pressed={view === 'graph'} onClick={() => setView('graph')}>
                                         Graph
@@ -188,19 +224,22 @@ function RunPage({
                                         List
                                     </Button>
                                 </div>
+                                {view === 'graph' && (
+                                    <ExpandedGraph
+                                        open={expanded}
+                                        onOpenChange={(open) => setPanel(open ? 'expanded' : null)}
+                                        run={fresh.run}
+                                        graphProps={graphProps}
+                                        actions={actions}
+                                        replay={replay}
+                                        inspector={inspector}
+                                    />
+                                )}
                             </div>
                         </div>
-                        {replayAt !== null && <ReplayControls detail={detail} at={replayAt} onMove={setReplayAt} reducedMotion={reducedMotion} />}
+                        {!expanded && replay}
                         {view === 'graph' ? (
-                            <WorkflowGraph
-                                graph={drawn.graph}
-                                entries={drawn.entries}
-                                runTone={runTone}
-                                selected={selected}
-                                changed={replayed ? unchanged : live.transitions.entries}
-                                onSelect={select}
-                                reducedMotion={reducedMotion}
-                            />
+                            !expanded && <WorkflowGraph {...graphProps} />
                         ) : (
                             <GraphList graph={drawn.graph} entries={drawn.entries} selected={selected} onSelect={select} />
                         )}
@@ -276,15 +315,10 @@ function RunPage({
                     )}
                 </div>
 
-                {wide && (
+                {wide && !expanded && (
                     <aside aria-label="Inspector" className="min-w-0">
                         <div className="sticky top-6 max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain rounded-xl border border-zinc-200 bg-white p-5 shadow-xs dark:border-zinc-700 dark:bg-zinc-900">
-                            {replayed && (
-                                <div className="mb-3">
-                                    <AsRead />
-                                </div>
-                            )}
-                            <Inspector detail={fresh} selected={selected} onClose={() => select(null)} now={now} />
+                            {inspector}
                         </div>
                     </aside>
                 )}
@@ -294,7 +328,7 @@ function RunPage({
                 <Modal
                     flyout
                     position="bottom"
-                    open={selected !== null}
+                    open={panel === 'sheet' && selected !== null}
                     onOpenChange={(open) => {
                         if (!open) select(null);
                     }}

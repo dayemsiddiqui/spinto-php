@@ -87,6 +87,9 @@ describe('graph image', () => {
         expect(text).toContain('validate customer');
         expect(text).toContain('send welcome email');
         expect(text).toContain('Completed');
+        expect(text).toContain('×3');
+        expect(document.querySelectorAll('rect[rx="8"][fill="#f4f4f5"]')).toHaveLength(2);
+        expect(document.querySelector('rect[width="3"]')).toBeNull();
         // One connector per edge, each ending in the arrowhead.
         expect(document.querySelectorAll('path[marker-end]')).toHaveLength(detail.graph.edges.length);
         expect(document.querySelector('desc')?.textContent).toBe(graphDescription(detail.graph, detail.entries));

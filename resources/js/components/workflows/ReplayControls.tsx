@@ -8,6 +8,13 @@ import { lastRecorded, replayStops } from './replay';
 /** Playback speeds, as multiples of real time. */
 const SPEEDS = [1, 4, 16, 60] as const;
 
+/** Keep playback running when the controls move between the run page and the split view. */
+export function usePlayback() {
+    const [speed, setSpeed] = useState(4);
+    const [playing, setPlaying] = useState(false);
+    return { speed, setSpeed, playing, setPlaying };
+}
+
 interface ReplayControlsProps {
     /** The run as read: the replay's stops come from its recorded times. */
     detail: RunDetail;
@@ -15,6 +22,8 @@ interface ReplayControlsProps {
     at: number;
     onMove: (at: number) => void;
     reducedMotion: boolean;
+    playback: ReturnType<typeof usePlayback>;
+    compact: boolean;
 }
 
 /** Marks a part of the run page that a replay doesn't move: it shows the run as Spinto read it. */
@@ -31,10 +40,9 @@ export function AsRead() {
  * moment, and the speed, which stays on screen. Playing waits the real time between two moments divided by the speed,
  * and draws nothing between them. Under reduced motion it doesn't play; the reader steps or drags instead (R91).
  */
-export function ReplayControls({ detail, at, onMove, reducedMotion }: ReplayControlsProps) {
+export function ReplayControls({ detail, at, onMove, reducedMotion, playback, compact }: ReplayControlsProps) {
     const stops = useMemo(() => replayStops(detail), [detail]);
-    const [speed, setSpeed] = useState<number>(4);
-    const [playing, setPlaying] = useState(false);
+    const { speed, setSpeed, playing, setPlaying } = playback;
     const index = Math.max(0, stops.findLastIndex((stop) => stop <= at));
     const last = stops.length - 1;
     const moment = stops[index]!;
@@ -54,7 +62,7 @@ export function ReplayControls({ detail, at, onMove, reducedMotion }: ReplayCont
         const timer = window.setTimeout(() => onMove(stops[index + 1]!), (stops[index + 1]! - moment) / speed);
 
         return () => window.clearTimeout(timer);
-    }, [playing, reducedMotion, index, last, moment, speed, stops, onMove]);
+    }, [playing, reducedMotion, index, last, moment, speed, stops, onMove, setPlaying]);
 
     return (
         <div className="space-y-2 rounded-lg border border-zinc-200 p-3 dark:border-zinc-700" data-replay={moment}>
@@ -108,8 +116,8 @@ export function ReplayControls({ detail, at, onMove, reducedMotion }: ReplayCont
                     <span className="font-mono tabular-nums">{offset}</span>: {what}.
                 </output>{' '}
                 <span className="text-zinc-500 dark:text-zinc-400">
-                    Moment {index + 1} of {stops.length}, at ×{speed} speed.{reducedMotion && ' Playback is off because your system asks for reduced motion; step or drag instead.'} Only
-                    the graph and the timeline are replayed. The run’s header, the inspector and Job attempts, each marked “As read”, show the run as Spinto read it.
+                    Moment {index + 1} of {stops.length}, at ×{speed} speed.{reducedMotion && ' Playback is off because your system asks for reduced motion; step or drag instead.'}
+                    {!compact && ' Only the graph and the timeline are replayed. The run’s header, the inspector and Job attempts, each marked “As read”, show the run as Spinto read it.'}
                 </span>
             </Text>
         </div>

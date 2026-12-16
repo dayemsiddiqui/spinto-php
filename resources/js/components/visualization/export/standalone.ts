@@ -32,6 +32,7 @@ const dark: Array<[attribute: 'fill' | 'stroke', light: string, dark: string]> =
     ['fill', '#ffffff', '#27272a'],
     ['stroke', '#ffffff', '#18181b'],
     ['fill', zinc[50], '#1f1f23'],
+    ['fill', zinc[100], '#27272a'],
     ['fill', zinc[200], zinc[700]],
     ['stroke', zinc[200], zinc[700]],
     ['stroke', zinc[100], '#27272a'],

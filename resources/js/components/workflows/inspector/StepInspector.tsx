@@ -2,6 +2,7 @@ import { Separator } from '../../../kit';
 import type { Entry, RunDetail } from '../../../contracts/spinto';
 import { Duration, KnownValue, Time, between, formatOffset, scheduledPhrase } from '../../ui';
 import { formatTries } from '../status';
+import { attemptTiming } from '../attemptTiming';
 import { BehaviorResults } from '../../verification/BehaviorResults';
 import { splitChecks } from '../../verification/behaviors';
 import { AttemptStack } from './AttemptStack';
@@ -66,7 +67,12 @@ export function StepInspector({ detail, entry, now }: { detail: RunDetail; entry
                             </KnownValue>
                         )}
                     </Fact>
-                    {isStep && <Fact label="Tries">{formatTries(entry.tries)}</Fact>}
+                    {isStep && (
+                        <Fact label="Tries">
+                            {formatTries(entry.tries)}
+                            {entry.tries > 1 && ` · ${attemptTiming(entry).label}`}
+                        </Fact>
+                    )}
                     <Fact label="Journal">
                         #{entry.index + 1} of {(detail.entries.at(-1)?.index ?? entry.index) + 1}, in the order the run first reached them
                     </Fact>

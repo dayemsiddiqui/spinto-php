@@ -45,7 +45,7 @@ export const Inspector = memo(function Inspector({ detail, selected, onClose, no
 
 export function InspectorHeading({ detail, selected, onClose }: { detail: RunDetail; selected: string | null; onClose?: () => void }) {
     const subject = inspectorSubject(detail, selected);
-    const close = onClose && selected !== null && <Button size="sm" variant="ghost" icon={XMarkIcon} tooltip="Clear the selection (Esc)" aria-label="Clear the selection" onClick={onClose} />;
+    const close = onClose && selected !== null && <Button size="sm" variant="ghost" icon={XMarkIcon} tooltip="Clear the selection" aria-label="Clear the selection" onClick={onClose} />;
 
     if (subject.type === 'entry') {
         const { entry } = subject;

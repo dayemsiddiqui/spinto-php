@@ -28,7 +28,7 @@
 
 Spinto reads the workflow records your app already stores. It uses Laravel’s session and authorization, ships prebuilt assets, and needs no separate service. You can keep Waterline installed.
 
-- **Trace a delay.** Select a step in the graph or timeline to inspect its attempts, timers, and signals.
+- **Trace a delay.** Expand the graph to inspect a step alongside the workflow. Hover over a stacked card or focus it with the arrow keys to compare attempts.
 - **Reconstruct a failure.** Replay recorded events without running application code or dispatching jobs.
 - **Share the evidence.** Copy a link to the selected step, download JSON, or print a report.
 
@@ -69,6 +69,16 @@ Sign in as an admin and open **`/spinto`**. Press **⌘ K**, **Ctrl K**, or **/*
 
 > [!IMPORTANT]
 > The gate covers the dashboard, assets, JSON, and reports. Grant access only to people who may see **every run in the selected scope**. Payload previews, error messages, and application-wide queue data are off by default. [Review the access settings](https://github.com/dayemsiddiqui/spinto-php/blob/main/docs/configuration.md#data-visibility) before enabling them.
+
+## Upgrade from 0.3.0
+
+For projects using `^0.3`, update Spinto with Composer.
+
+```sh
+composer update dayemsiddiqui/spinto-php
+```
+
+If you pinned `0.3.0` exactly, run `composer require "dayemsiddiqui/spinto-php:^0.3.1"` instead. The dashboard assets ship with the package. This update requires no migrations, configuration changes, or frontend build.
 
 ## Documentation
 

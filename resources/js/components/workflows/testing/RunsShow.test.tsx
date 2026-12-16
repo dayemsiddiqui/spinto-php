@@ -147,6 +147,21 @@ describe('a completed run', () => {
         expect(screen.getByRole('button', { name: new RegExp(`^step, provision workspace ?, Completed ?, 3 tries ?, ${provisioned()}$`) })).toBe(node('step:provision workspace'));
     });
 
+    it.each([[1, 0], [2, 1], [3, 2], [12, 2]])('shows %i tries as one button with %i decorative layers', (tries, layers) => {
+        const detail = completedRun();
+        const id = 'step:provision workspace';
+        detail.entries.find((entry) => entry.id === id)!.tries = tries;
+        render(<RunsShow {...props(detail)} />);
+
+        const card = node(id)!;
+        const backs = document.querySelectorAll(`[data-graph] [data-retry-layer="${id}"]`);
+        expect(backs).toHaveLength(layers);
+        backs.forEach((back) => expect(back.getAttribute('aria-hidden')).toBe('true'));
+        expect(card.textContent?.includes(`×${tries}`)).toBe(tries > 1);
+        expect(card.className).not.toContain('border-l-');
+        expect(document.querySelectorAll(`[data-graph] button[data-node="${id}"]`)).toHaveLength(1);
+    });
+
     it('lists the timeline with machine-readable times and duration captions, and no invented gaps', () => {
         render(<RunsShow {...props(completedRun())} />);
 
@@ -274,6 +289,7 @@ describe('selecting an entry', () => {
 
         const list = screen.getByRole('list', { name: 'Execution order' });
 
+        expect(screen.queryByRole('button', { name: 'Expand graph' })).toBeNull();
         expect(list.tagName).toBe('OL');
         expect(list.querySelectorAll('[data-node]')).toHaveLength(11);
         expect(list.textContent).toContain('These 2 overlapped in time:');
@@ -283,6 +299,81 @@ describe('selecting an entry', () => {
         render(<RunsShow {...props(completedRun(), { unknownEntry: 'step:charge card' })} />);
 
         expect(document.querySelector('[data-unknown-entry]')?.textContent).toContain('step:charge card');
+    });
+});
+
+describe('expanded execution graph', () => {
+    const expand = () => {
+        fireEvent.click(screen.getByRole('button', { name: 'Expand graph' }));
+        return within(screen.getByRole('dialog', { name: /Expanded execution graph for customers.onboard/ }));
+    };
+
+    it('describes retry timing and outcomes on the same graph button in both views', () => {
+        render(<RunsShow {...props(completedRun())} />);
+        const preview = () => {
+            const step = node('step:provision workspace')!;
+            const tip = document.getElementById(step.getAttribute('aria-describedby')!)!;
+            expect(tip.getAttribute('role')).toBe('tooltip');
+            expect(tip.textContent).toContain('3 tries · Sequential');
+            expect(within(tip).getAllByText('Failed')).toHaveLength(2);
+            expect(within(tip).getByText('Succeeded')).toBeTruthy();
+            expect(node('step:validate customer')?.hasAttribute('aria-describedby')).toBe(false);
+        };
+
+        preview();
+        const split = expand();
+        preview();
+        fireEvent.click(node('step:provision workspace')!);
+        expect(split.getByRole('complementary', { name: 'Inspector' }).textContent).toContain('3 tries · Sequential');
+    });
+
+    it('shares the selection, URL and timeline, and collapses on Escape without clearing the step', () => {
+        render(<RunsShow {...props(completedRun(), { selected: 'step:validate customer' })} />);
+        const split = expand();
+        const inspector = () => split.getByRole('complementary', { name: 'Inspector' });
+        expect(inspector().querySelector('h2')?.textContent).toBe('validate customer');
+        expect(document.querySelectorAll('[data-graph]')).toHaveLength(1);
+        const step = node('step:provision workspace')!;
+        fireEvent.click(step);
+        expect(inspector().querySelector('h2')?.textContent).toBe('provision workspace');
+        expect(inertia.replace).toHaveBeenLastCalledWith(expect.objectContaining({ url: expect.stringContaining('entry=step:provision%20workspace') }));
+        fireEvent.keyDown(step, { key: 'Escape' });
+        expect(screen.queryByRole('dialog')).toBeNull();
+        expect(node('step:provision workspace')?.getAttribute('aria-pressed')).toBe('true');
+        expect(document.querySelector('[data-timeline] [data-entry="step:provision workspace"]')?.getAttribute('data-selected')).toBe('true');
+        expect(inertia.replace).toHaveBeenCalledTimes(1);
+        expect(inertia.reload).not.toHaveBeenCalled();
+    });
+
+    it('rotates arrow navigation with the graph and zooms without changing selection', () => {
+        render(<RunsShow {...props(completedRun())} />);
+        const split = expand();
+        const control = (name: string) => split.getByRole('button', { name });
+        fireEvent.click(control('Top to bottom'));
+        fireEvent.keyDown(node('run:start')!, { key: 'ArrowDown' });
+        expect(document.activeElement).toBe(node('step:validate customer'));
+        fireEvent.click(control('Zoom in'));
+        expect(control('Reset zoom to 100%').textContent).toBe('125%');
+        fireEvent.click(control('Fit graph to view'));
+        expect(control('Reset zoom to 100%').textContent).toBe('100%');
+        fireEvent.click(control('Left to right'));
+        fireEvent.keyDown(node('run:start')!, { key: 'ArrowRight' });
+        expect(document.activeElement).toBe(node('step:validate customer'));
+        expect(inertia.replace).not.toHaveBeenCalled();
+    });
+
+    it('keeps the recorded moment when entering and leaving the split view', () => {
+        render(<RunsShow {...props(completedRun())} />);
+        fireEvent.click(screen.getByRole('button', { name: 'Replay' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Speed ×16' }));
+        const split = expand();
+        expect(split.getByRole('button', { name: 'Speed ×16' }).getAttribute('aria-pressed')).toBe('true');
+        expect(node('step:validate customer')).toBeNull();
+        fireEvent.click(split.getByRole('button', { name: 'Next recorded moment' }));
+        const moment = document.querySelector('[data-replay]')!.getAttribute('data-replay');
+        fireEvent.click(split.getByRole('button', { name: 'Collapse graph' }));
+        expect(document.querySelector('[data-replay]')?.getAttribute('data-replay')).toBe(moment);
+        expect(node('step:validate customer')).toBeTruthy();
     });
 });
 
@@ -647,6 +738,19 @@ describe('on a phone', () => {
             addEventListener: () => {},
             removeEventListener: () => {},
         })) as unknown as typeof window.matchMedia;
+    });
+
+    it('keeps the inspector in the split view and only opens the normal sheet on another inline click', () => {
+        render(<RunsShow {...props(completedRun())} />);
+        fireEvent.click(screen.getByRole('button', { name: 'Expand graph' }));
+        fireEvent.click(node('step:provision workspace')!);
+        expect(screen.getAllByRole('dialog')).toHaveLength(1);
+        expect(screen.getByRole('complementary', { name: 'Inspector' }).querySelector('h2')?.textContent).toBe('provision workspace');
+        fireEvent.click(screen.getByRole('button', { name: 'Collapse graph' }));
+        expect(screen.queryByRole('dialog')).toBeNull();
+        expect(node('step:provision workspace')?.getAttribute('aria-pressed')).toBe('true');
+        fireEvent.click(node('step:provision workspace')!);
+        expect(screen.getByRole('dialog', { name: 'Inspector' })).toBeTruthy();
     });
 
     it('stacks the run details under the timeline and inspects entries in a sheet', () => {

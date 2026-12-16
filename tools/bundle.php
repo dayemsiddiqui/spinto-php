@@ -5,7 +5,7 @@ declare(strict_types=1);
 // Composer artifact repositories require a version inside the archive's manifest.
 $version = $argv[1] ?? '';
 if (!preg_match('/^\d+\.\d+\.\d+$/D', $version)) {
-    fwrite(STDERR, "Usage: composer bundle 0.3.0\n");
+    fwrite(STDERR, "Usage: composer bundle X.Y.Z\n");
     exit(1);
 }
 

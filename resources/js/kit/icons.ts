@@ -10,6 +10,8 @@ import {
     ArrowPathIcon as OArrowPathIcon,
     ArrowRightIcon as OArrowRightIcon,
     ArrowTopRightOnSquareIcon as OArrowTopRightOnSquareIcon,
+    ArrowsPointingInIcon as OArrowsPointingInIcon,
+    ArrowsPointingOutIcon as OArrowsPointingOutIcon,
     Bars2Icon as OBars2Icon,
     Bars3BottomLeftIcon as OBars3BottomLeftIcon,
     BeakerIcon as OBeakerIcon,
@@ -45,6 +47,7 @@ import {
     ListBulletIcon as OListBulletIcon,
     LockClosedIcon as OLockClosedIcon,
     MagnifyingGlassIcon as OMagnifyingGlassIcon,
+    MinusIcon as OMinusIcon,
     MinusCircleIcon as OMinusCircleIcon,
     MoonIcon as OMoonIcon,
     NoSymbolIcon as ONoSymbolIcon,
@@ -53,6 +56,7 @@ import {
     PhotoIcon as OPhotoIcon,
     PlayCircleIcon as OPlayCircleIcon,
     PlayIcon as OPlayIcon,
+    PlusIcon as OPlusIcon,
     PrinterIcon as OPrinterIcon,
     QuestionMarkCircleIcon as OQuestionMarkCircleIcon,
     QueueListIcon as OQueueListIcon,
@@ -72,6 +76,8 @@ import {
     ArrowPathIcon as SArrowPathIcon,
     ArrowRightIcon as SArrowRightIcon,
     ArrowTopRightOnSquareIcon as SArrowTopRightOnSquareIcon,
+    ArrowsPointingInIcon as SArrowsPointingInIcon,
+    ArrowsPointingOutIcon as SArrowsPointingOutIcon,
     Bars2Icon as SBars2Icon,
     Bars3BottomLeftIcon as SBars3BottomLeftIcon,
     BeakerIcon as SBeakerIcon,
@@ -107,6 +113,7 @@ import {
     ListBulletIcon as SListBulletIcon,
     LockClosedIcon as SLockClosedIcon,
     MagnifyingGlassIcon as SMagnifyingGlassIcon,
+    MinusIcon as SMinusIcon,
     MinusCircleIcon as SMinusCircleIcon,
     MoonIcon as SMoonIcon,
     NoSymbolIcon as SNoSymbolIcon,
@@ -115,6 +122,7 @@ import {
     PhotoIcon as SPhotoIcon,
     PlayCircleIcon as SPlayCircleIcon,
     PlayIcon as SPlayIcon,
+    PlusIcon as SPlusIcon,
     PrinterIcon as SPrinterIcon,
     QuestionMarkCircleIcon as SQuestionMarkCircleIcon,
     QueueListIcon as SQueueListIcon,
@@ -134,6 +142,8 @@ import {
     ArrowPathIcon as MArrowPathIcon,
     ArrowRightIcon as MArrowRightIcon,
     ArrowTopRightOnSquareIcon as MArrowTopRightOnSquareIcon,
+    ArrowsPointingInIcon as MArrowsPointingInIcon,
+    ArrowsPointingOutIcon as MArrowsPointingOutIcon,
     Bars2Icon as MBars2Icon,
     Bars3BottomLeftIcon as MBars3BottomLeftIcon,
     BeakerIcon as MBeakerIcon,
@@ -169,6 +179,7 @@ import {
     ListBulletIcon as MListBulletIcon,
     LockClosedIcon as MLockClosedIcon,
     MagnifyingGlassIcon as MMagnifyingGlassIcon,
+    MinusIcon as MMinusIcon,
     MinusCircleIcon as MMinusCircleIcon,
     MoonIcon as MMoonIcon,
     NoSymbolIcon as MNoSymbolIcon,
@@ -177,6 +188,7 @@ import {
     PhotoIcon as MPhotoIcon,
     PlayCircleIcon as MPlayCircleIcon,
     PlayIcon as MPlayIcon,
+    PlusIcon as MPlusIcon,
     PrinterIcon as MPrinterIcon,
     QuestionMarkCircleIcon as MQuestionMarkCircleIcon,
     QueueListIcon as MQueueListIcon,
@@ -196,6 +208,8 @@ import {
     ArrowPathIcon as UArrowPathIcon,
     ArrowRightIcon as UArrowRightIcon,
     ArrowTopRightOnSquareIcon as UArrowTopRightOnSquareIcon,
+    ArrowsPointingInIcon as UArrowsPointingInIcon,
+    ArrowsPointingOutIcon as UArrowsPointingOutIcon,
     Bars2Icon as UBars2Icon,
     Bars3BottomLeftIcon as UBars3BottomLeftIcon,
     BeakerIcon as UBeakerIcon,
@@ -231,6 +245,7 @@ import {
     ListBulletIcon as UListBulletIcon,
     LockClosedIcon as ULockClosedIcon,
     MagnifyingGlassIcon as UMagnifyingGlassIcon,
+    MinusIcon as UMinusIcon,
     MinusCircleIcon as UMinusCircleIcon,
     MoonIcon as UMoonIcon,
     NoSymbolIcon as UNoSymbolIcon,
@@ -239,6 +254,7 @@ import {
     PhotoIcon as UPhotoIcon,
     PlayCircleIcon as UPlayCircleIcon,
     PlayIcon as UPlayIcon,
+    PlusIcon as UPlusIcon,
     PrinterIcon as UPrinterIcon,
     QuestionMarkCircleIcon as UQuestionMarkCircleIcon,
     QueueListIcon as UQueueListIcon,
@@ -258,6 +274,8 @@ export const ArrowLeftIcon = heroicon({ outline: OArrowLeftIcon, solid: SArrowLe
 export const ArrowPathIcon = heroicon({ outline: OArrowPathIcon, solid: SArrowPathIcon, mini: MArrowPathIcon, micro: UArrowPathIcon }, 'ArrowPathIcon');
 export const ArrowRightIcon = heroicon({ outline: OArrowRightIcon, solid: SArrowRightIcon, mini: MArrowRightIcon, micro: UArrowRightIcon }, 'ArrowRightIcon');
 export const ArrowTopRightOnSquareIcon = heroicon({ outline: OArrowTopRightOnSquareIcon, solid: SArrowTopRightOnSquareIcon, mini: MArrowTopRightOnSquareIcon, micro: UArrowTopRightOnSquareIcon }, 'ArrowTopRightOnSquareIcon');
+export const ArrowsPointingInIcon = heroicon({ outline: OArrowsPointingInIcon, solid: SArrowsPointingInIcon, mini: MArrowsPointingInIcon, micro: UArrowsPointingInIcon }, 'ArrowsPointingInIcon');
+export const ArrowsPointingOutIcon = heroicon({ outline: OArrowsPointingOutIcon, solid: SArrowsPointingOutIcon, mini: MArrowsPointingOutIcon, micro: UArrowsPointingOutIcon }, 'ArrowsPointingOutIcon');
 export const Bars2Icon = heroicon({ outline: OBars2Icon, solid: SBars2Icon, mini: MBars2Icon, micro: UBars2Icon }, 'Bars2Icon');
 export const Bars3BottomLeftIcon = heroicon({ outline: OBars3BottomLeftIcon, solid: SBars3BottomLeftIcon, mini: MBars3BottomLeftIcon, micro: UBars3BottomLeftIcon }, 'Bars3BottomLeftIcon');
 export const BeakerIcon = heroicon({ outline: OBeakerIcon, solid: SBeakerIcon, mini: MBeakerIcon, micro: UBeakerIcon }, 'BeakerIcon');
@@ -293,6 +311,7 @@ export const InformationCircleIcon = heroicon({ outline: OInformationCircleIcon,
 export const ListBulletIcon = heroicon({ outline: OListBulletIcon, solid: SListBulletIcon, mini: MListBulletIcon, micro: UListBulletIcon }, 'ListBulletIcon');
 export const LockClosedIcon = heroicon({ outline: OLockClosedIcon, solid: SLockClosedIcon, mini: MLockClosedIcon, micro: ULockClosedIcon }, 'LockClosedIcon');
 export const MagnifyingGlassIcon = heroicon({ outline: OMagnifyingGlassIcon, solid: SMagnifyingGlassIcon, mini: MMagnifyingGlassIcon, micro: UMagnifyingGlassIcon }, 'MagnifyingGlassIcon');
+export const MinusIcon = heroicon({ outline: OMinusIcon, solid: SMinusIcon, mini: MMinusIcon, micro: UMinusIcon }, 'MinusIcon');
 export const MinusCircleIcon = heroicon({ outline: OMinusCircleIcon, solid: SMinusCircleIcon, mini: MMinusCircleIcon, micro: UMinusCircleIcon }, 'MinusCircleIcon');
 export const MoonIcon = heroicon({ outline: OMoonIcon, solid: SMoonIcon, mini: MMoonIcon, micro: UMoonIcon }, 'MoonIcon');
 export const NoSymbolIcon = heroicon({ outline: ONoSymbolIcon, solid: SNoSymbolIcon, mini: MNoSymbolIcon, micro: UNoSymbolIcon }, 'NoSymbolIcon');
@@ -301,6 +320,7 @@ export const PauseIcon = heroicon({ outline: OPauseIcon, solid: SPauseIcon, mini
 export const PhotoIcon = heroicon({ outline: OPhotoIcon, solid: SPhotoIcon, mini: MPhotoIcon, micro: UPhotoIcon }, 'PhotoIcon');
 export const PlayCircleIcon = heroicon({ outline: OPlayCircleIcon, solid: SPlayCircleIcon, mini: MPlayCircleIcon, micro: UPlayCircleIcon }, 'PlayCircleIcon');
 export const PlayIcon = heroicon({ outline: OPlayIcon, solid: SPlayIcon, mini: MPlayIcon, micro: UPlayIcon }, 'PlayIcon');
+export const PlusIcon = heroicon({ outline: OPlusIcon, solid: SPlusIcon, mini: MPlusIcon, micro: UPlusIcon }, 'PlusIcon');
 export const PrinterIcon = heroicon({ outline: OPrinterIcon, solid: SPrinterIcon, mini: MPrinterIcon, micro: UPrinterIcon }, 'PrinterIcon');
 export const QuestionMarkCircleIcon = heroicon({ outline: OQuestionMarkCircleIcon, solid: SQuestionMarkCircleIcon, mini: MQuestionMarkCircleIcon, micro: UQuestionMarkCircleIcon }, 'QuestionMarkCircleIcon');
 export const QueueListIcon = heroicon({ outline: OQueueListIcon, solid: SQueueListIcon, mini: MQueueListIcon, micro: UQueueListIcon }, 'QueueListIcon');

@@ -1,20 +1,15 @@
 import type { KeyboardEvent, Ref } from 'react';
 import type { Entry, Tone } from '../../contracts/spinto';
+import { Tooltip } from '../../kit';
 import { KindIcon } from '../workflows/KindIcon';
-import { describeStatus, formatDuration, StatusWord, toneText } from '../ui';
+import { formatDuration, StatusWord, toneText } from '../ui';
 import { UNREAD, entryState, formatTries, kindLabel } from '../workflows/status';
-import type { PlacedNode } from './graphLayout';
-
-const accentBorder: Record<Tone, string> = {
-    neutral: 'border-l-zinc-400 dark:border-l-zinc-500',
-    info: 'border-l-sky-500',
-    success: 'border-l-green-500',
-    warning: 'border-l-amber-500',
-    danger: 'border-l-red-500',
-};
+import { type PlacedNode, retryStack } from './graphLayout';
+import { RetryPreview } from './RetryPreview';
 
 export interface WorkflowNodeProps {
     placed: PlacedNode;
+    previewSide: 'right' | 'bottom';
     entry: Entry | undefined;
     /** The run's tone, for the end marker. */
     runTone: Tone;
@@ -29,11 +24,12 @@ export interface WorkflowNodeProps {
 }
 
 /** One node of the observed graph: an entry, the start or end of the run, or where it stands now. */
-export function WorkflowNode({ placed, entry, runTone, selected, focusable, changed, onSelect, onFocus, onKeyDown, buttonRef }: WorkflowNodeProps) {
+export function WorkflowNode({ placed, previewSide, entry, runTone, selected, focusable, changed, onSelect, onFocus, onKeyDown, buttonRef }: WorkflowNodeProps) {
     const { node } = placed;
     const style = { left: placed.x, top: placed.y, width: placed.width, height: placed.height };
+    const stack = retryStack(entry);
     const ring = selected
-        ? 'ring-2 ring-zinc-900 ring-offset-2 ring-offset-zinc-50 dark:ring-white dark:ring-offset-zinc-900'
+        ? `ring-2 ring-zinc-900 dark:ring-white ${stack ? '' : 'ring-offset-2 ring-offset-zinc-50 dark:ring-offset-zinc-900'}`
         : changed
           ? 'ring-2 ring-sky-400/70 ring-offset-1 ring-offset-zinc-50 dark:ring-offset-zinc-900'
           : '';
@@ -87,16 +83,14 @@ export function WorkflowNode({ placed, entry, runTone, selected, focusable, chan
     }
 
     const state = entry ? entryState(entry) : (node.status ?? 'unknown');
-    const { tone } = describeStatus({ status: state, raw: entry?.statusRaw });
     const kind = kindLabel(node.kind, entry?.kindRaw);
-    const tries = entry && entry.kind === 'step' && entry.tries > 1 ? entry.tries : null;
     const duration = entry?.durationMs.state === 'value' ? formatDuration(entry.durationMs.value) : null;
 
-    return (
+    const card = (
         <button
             {...common}
-            title={node.label}
-            className={`${base} ${ring} ${motion} flex flex-col justify-between rounded-lg border border-l-[3px] border-zinc-200 bg-white px-3 py-2 shadow-xs hover:border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 dark:hover:border-zinc-600 ${accentBorder[tone]}`}
+            title={stack ? undefined : node.label}
+            className={`${base} ${ring} ${motion} flex flex-col justify-between rounded-lg border border-zinc-200 bg-white px-3 py-2 shadow-xs hover:border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 dark:hover:border-zinc-600`}
         >
             <span className="flex min-w-0 items-center gap-1.5">
                 <KindIcon kind={node.kind} className="size-3.5 shrink-0 text-zinc-400 dark:text-zinc-500" />
@@ -108,12 +102,12 @@ export function WorkflowNode({ placed, entry, runTone, selected, focusable, chan
             <span className="flex min-w-0 items-center justify-between gap-2 text-xs leading-4">
                 <StatusWord key={state} status={state} raw={entry?.statusRaw} className={`motion-safe:transition-opacity motion-safe:duration-500 ${changed ? 'motion-safe:starting:opacity-0' : ''}`} />
                 <span className="flex shrink-0 items-center gap-1.5 text-zinc-500 tabular-nums dark:text-zinc-400">
-                    {tries && (
+                    {stack && (
                         <>
-                            <span aria-hidden="true" className="rounded bg-amber-100 px-1 font-medium text-amber-800 dark:bg-amber-400/15 dark:text-amber-300" title={formatTries(tries)}>
-                                ×{tries}
+                            <span aria-hidden="true" className="rounded bg-amber-100 px-1 font-medium text-amber-800 dark:bg-amber-400/15 dark:text-amber-300">
+                                ×{stack.tries}
                             </span>
-                            <span className="sr-only">, {formatTries(tries)}</span>
+                            <span className="sr-only">, {formatTries(stack.tries)}</span>
                         </>
                     )}
                     {duration && (
@@ -125,5 +119,24 @@ export function WorkflowNode({ placed, entry, runTone, selected, focusable, chan
                 </span>
             </span>
         </button>
+    );
+
+    return (
+        <>
+            {stack?.offsets.map((offset) => (
+                <span
+                    key={offset}
+                    aria-hidden="true"
+                    data-retry-layer={node.id}
+                    style={{ ...style, left: placed.x + offset, top: placed.y + offset }}
+                    className={`pointer-events-none absolute rounded-lg border border-zinc-300 bg-zinc-100 shadow-xs transition-[opacity,translate] duration-500 motion-reduce:transition-none dark:border-zinc-600 dark:bg-zinc-800 ${motion}`}
+                />
+            ))}
+            {stack && entry ? (
+                <Tooltip position={previewSide} content={<RetryPreview entry={entry} />}>
+                    {card}
+                </Tooltip>
+            ) : card}
+        </>
     );
 }

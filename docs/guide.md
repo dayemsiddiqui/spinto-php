@@ -15,6 +15,14 @@ In the [order review example](../README.md), the stock and payment checks share 
 
 The graph uses recorded times. Overlapping steps and adjacent activities in the same outer parallel group can share a column. Arrows show observed order. Use the workflow source to confirm dependencies or branches that did not run.
 
+Hover over a stacked card or focus it with the arrow keys to compare attempts. **×3** means one activity had three tries. The bars share a time scale, so gaps show time between tries and overlapping bars show when tries ran in parallel. If any timing is missing, Spinto shows **Timing incomplete**. On a touch screen, select the card and look under **Timing → Tries**.
+
+### Expand the graph
+
+In **Execution**, choose **Graph → Expand**. The graph fills the workspace with the inspector alongside it, or below it on a narrow screen. Select a node to see its details. You can also use the arrow keys to move and **Enter** to inspect.
+
+Use the direction arrows to switch between horizontal and vertical layouts. Drag the background or scroll to pan. **Fit** shows the whole run, and clicking the zoom percentage restores 100%. Choose **Collapse** or press **Esc** to return to the timeline with the same step selected.
+
 ## What is a waiting run waiting for?
 
 | What you see | What to check next |
