@@ -1,3 +1,7 @@
+# Spinto frontend
+
+Spinto PHP adapts the [Spinto dashboard](https://github.com/sifrious/spinto/tree/3e289bbae324f7cc88f384f5f28c0cb1172fd7d0/resources) by Mary Perry. The original copyright and license follow.
+
 The MIT License (MIT)
 
 Copyright (c) 2026 Mary Perry

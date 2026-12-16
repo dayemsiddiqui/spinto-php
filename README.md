@@ -81,4 +81,4 @@ Sign in as an admin and open **`/spinto`**. Press **⌘ K**, **Ctrl K**, or **/*
 
 Spinto PHP is an independent Laravel port built on [Mary Perry’s Spinto frontend](https://github.com/sifrious/spinto/tree/3e289bbae324f7cc88f384f5f28c0cb1172fd7d0/resources). The Laravel package and the original frontend are both MIT licensed.
 
-[Package license](LICENSE.md) · [Original Spinto license](SPINTO-LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Package license](LICENSE.md) · [Original Spinto license](NOTICE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)

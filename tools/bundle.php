@@ -25,7 +25,7 @@ if ($zip->open($file, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
 $zip->addFromString('composer.json', json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
 $files = [
     'config/spinto.php', 'resources/views/app.blade.php', 'dist/app.css', 'dist/app.js',
-    'README.md', 'LICENSE.md', 'SPINTO-LICENSE.md', 'THIRD_PARTY_NOTICES.md', ...glob('src/*.php'), ...glob('dist/*.woff2'),
+    'README.md', 'LICENSE.md', 'NOTICE.md', 'THIRD_PARTY_NOTICES.md', ...glob('src/*.php'), ...glob('dist/*.woff2'),
 ];
 foreach ($files as $path) {
     if (!is_file($path) || !$zip->addFile($path, $path)) {
