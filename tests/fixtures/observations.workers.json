@@ -1,0 +1,39 @@
+{
+  "checkInSeconds": 30,
+  "workers": [
+    {
+      "host": "worker-host",
+      "pid": 84185,
+      "startedAt": "2026-12-02T18:46:19.041989Z",
+      "connection": "database",
+      "queues": [
+        "default"
+      ],
+      "lastSeenAt": "2026-12-02T18:47:19.056025Z",
+      "liveness": "seen",
+      "notSeenAfter": "2026-12-02T18:48:19.056025Z",
+      "source": "observation"
+    },
+    {
+      "host": "worker-host",
+      "pid": 82975,
+      "startedAt": "2026-12-02T18:45:54.952184Z",
+      "connection": "database",
+      "queues": [
+        "default"
+      ],
+      "lastSeenAt": "2026-12-02T18:45:54.952184Z",
+      "liveness": "notSeen",
+      "notSeenAfter": "2026-12-02T18:46:54.952184Z",
+      "source": "observation"
+    }
+  ],
+  "provenance": {
+    "source": "observation",
+    "store": "spinto",
+    "connection": null,
+    "table": "spinto_worker_sightings",
+    "key": null,
+    "readAt": "2026-12-02T18:47:46.513579Z"
+  }
+}

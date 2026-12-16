@@ -1,0 +1,133 @@
+import { Badge, Breadcrumbs, Button, Callout, Heading } from '../../kit';
+import { ArchiveBoxXMarkIcon, BeakerIcon, ExclamationTriangleIcon } from '../../kit/icons';
+import type { ReactNode } from 'react';
+import type { RunDetail } from '../../contracts/spinto';
+import { BehaviorSummary } from '../verification/BehaviorResults';
+import { splitChecks } from '../verification/behaviors';
+import { ActivityCallout } from './ActivityCallout';
+import { ReadOnlyActions } from './ReadOnlyActions';
+import { RunFactsStrip } from './RunFacts';
+import { Duration, Identifier, KnownValue, Meta, ScheduledTime, StatusBadge, Time } from '../ui';
+import { upcomingWake } from './status';
+
+export interface RunHeaderProps {
+    detail: RunDetail;
+    runsHref: string;
+    /** Whether the page is current, as a `ConnectionStatus`. */
+    connection: ReactNode;
+    onInspect: (id: string) => void;
+}
+
+/** The run at a glance: workflow, ID, status, when, how long, its attributes, and the read-only actions. */
+export function RunHeader({ detail, runsHref, connection, onInspect }: RunHeaderProps) {
+    const { run } = detail;
+    const attributes = Object.entries(run.attributes);
+    const failing = run.currentEntry.state === 'value' && run.status === 'failed' ? run.currentEntry.value : null;
+    const fixture = run.provenance.source === 'fixture';
+    const wake = upcomingWake(run);
+    const { behaviors } = splitChecks(detail.evidence);
+
+    return (
+        <header className="space-y-5">
+            <Breadcrumbs>
+                <Breadcrumbs.Item href={runsHref}>Runs</Breadcrumbs.Item>
+                <Breadcrumbs.Item>{run.workflow}</Breadcrumbs.Item>
+            </Breadcrumbs>
+
+            <div className="flex flex-wrap items-start justify-between gap-4">
+                <div className="min-w-0 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                        <Heading size="xl" level={1} className="break-all">
+                            {run.workflow}
+                        </Heading>
+                        <StatusBadge status={run.status} activity={run.activity} raw={run.statusRaw} size="base" />
+                    </div>
+                    <Identifier value={run.id} label="run ID" full />
+                </div>
+                <ReadOnlyActions runId={run.id} status={run.status} />
+            </div>
+
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:flex sm:flex-wrap sm:gap-x-10">
+                <Meta label={run.provenance.table === 'workflows' ? 'Created' : 'Started'}>
+                    <Time value={run.createdAt} format="date" field={`${run.provenance.table}.created_at`} />
+                </Meta>
+                <Meta label="Finished">
+                    <KnownValue value={run.finishedAt} reason="inline">
+                        {(at) => <Time value={at} format="date" field={`${run.provenance.table}.closed_at`} />}
+                    </KnownValue>
+                </Meta>
+                <Meta label="Duration">
+                    {run.durationMs == null ? '—' : <Duration ms={run.durationMs} final={run.durationIsFinal} />}
+                </Meta>
+                <Meta label="Queue">
+                    <span className="font-mono">{run.queue}</span>
+                </Meta>
+                {wake && (
+                    <Meta label="Next wake">
+                        <ScheduledTime value={wake} />
+                    </Meta>
+                )}
+                {run.waitingFor.length > 0 && (
+                    <Meta label="Waiting for">
+                        <span className="font-mono text-xs break-all">{run.waitingFor.join(', ')}</span>
+                    </Meta>
+                )}
+                {/* Beside the run's status, never part of it: a completed run stays completed when a check fails. */}
+                {behaviors.length > 0 && (
+                    <Meta label="Expected behaviors">
+                        <BehaviorSummary checks={behaviors} noun={false} />
+                    </Meta>
+                )}
+            </dl>
+
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                {attributes.length > 0 ? (
+                    <ul className="flex flex-wrap gap-1.5" aria-label="Attributes">
+                        {attributes.map(([name, value]) => (
+                            <li key={name}>
+                                <Badge size="sm" color="zinc">
+                                    <span className="text-zinc-600 dark:text-zinc-300">{name}</span>
+                                    <span className="ms-1 font-mono">{value}</span>
+                                </Badge>
+                            </li>
+                        ))}
+                    </ul>
+                ) : (
+                    <span className="text-xs text-zinc-500 dark:text-zinc-400">No attributes</span>
+                )}
+                {connection}
+            </div>
+
+            {fixture && (
+                <Callout variant="danger" icon={BeakerIcon} heading="Fixture data, not a workflow store" data-fixture-banner>
+                    <Callout.Text>Every record on this page comes from a hand-written fixture. It shows how the page looks and proves nothing about the runtime.</Callout.Text>
+                </Callout>
+            )}
+
+            <ActivityCallout run={run} />
+
+            {run.failure.state === 'value' && (
+                <Callout
+                    variant="danger"
+                    icon={ExclamationTriangleIcon}
+                    heading={run.failure.value.firstLine}
+                    actions={
+                        failing ? (
+                            <Button size="sm" variant="ghost" onClick={() => onInspect(failing.id)}>
+                                Inspect {failing.name}
+                            </Button>
+                        ) : undefined
+                    }
+                />
+            )}
+
+            {run.purged && (
+                <Callout variant="secondary" icon={ArchiveBoxXMarkIcon} heading="Payloads purged">
+                    <Callout.Text>This run was marked to purge its data when it ended, so its input, output, errors and step outputs are gone from the store.</Callout.Text>
+                </Callout>
+            )}
+
+            <RunFactsStrip facts={detail.facts} />
+        </header>
+    );
+}

@@ -1,0 +1,757 @@
+{
+  "runId": "01a23813-da8e-79e0-b1aa-6b15fe285bb6",
+  "jobAttempts": [
+    {
+      "attempt": {
+        "state": "value",
+        "value": {
+          "job": "database:01a23813-da8f-7442-a87f-d910595a20ff",
+          "attempt": 1,
+          "name": {
+            "state": "value",
+            "value": "laravel.workflow.advance.v1"
+          },
+          "queue": {
+            "state": "value",
+            "value": "default"
+          },
+          "outcome": {
+            "state": "value",
+            "value": "succeeded"
+          },
+          "finishedAt": {
+            "state": "value",
+            "value": "2026-12-02T18:45:55.971705Z"
+          },
+          "durationMs": {
+            "state": "value",
+            "value": 8
+          },
+          "error": {
+            "state": "none"
+          },
+          "runs": [
+            "01a23813-da8e-79e0-b1aa-6b15fe285bb6"
+          ],
+          "trace": {
+            "state": "unsupported",
+            "reason": "Tracing isn't configured: the application exported no trace for this, so it has no trace ID."
+          },
+          "source": "observation"
+        }
+      },
+      "advances": [
+        {
+          "workflow": "customers.onboard",
+          "outcome": {
+            "state": "value",
+            "value": "succeeded"
+          },
+          "startedAt": {
+            "state": "value",
+            "value": "2026-12-02T18:45:55.965101Z"
+          },
+          "finishedAt": {
+            "state": "value",
+            "value": "2026-12-02T18:45:55.971101Z"
+          },
+          "durationMs": {
+            "state": "value",
+            "value": 6
+          },
+          "tries": [
+            {
+              "entryId": "step:validate customer",
+              "name": "validate customer",
+              "attempt": 1,
+              "outcome": {
+                "state": "value",
+                "value": "succeeded"
+              },
+              "startedAt": {
+                "state": "value",
+                "value": "2026-12-02T18:45:55.964827Z"
+              },
+              "finishedAt": {
+                "state": "value",
+                "value": "2026-12-02T18:45:55.965862Z"
+              },
+              "durationMs": {
+                "state": "value",
+                "value": 1
+              },
+              "error": {
+                "state": "none"
+              }
+            },
+            {
+              "entryId": "step:create account",
+              "name": "create account",
+              "attempt": 1,
+              "outcome": {
+                "state": "value",
+                "value": "succeeded"
+              },
+              "startedAt": {
+                "state": "value",
+                "value": "2026-12-02T18:45:55.966818Z"
+              },
+              "finishedAt": {
+                "state": "value",
+                "value": "2026-12-02T18:45:55.967038Z"
+              },
+              "durationMs": {
+                "state": "value",
+                "value": 0
+              },
+              "error": {
+                "state": "none"
+              }
+            },
+            {
+              "entryId": "step:create billing profile",
+              "name": "create billing profile",
+              "attempt": 1,
+              "outcome": {
+                "state": "value",
+                "value": "succeeded"
+              },
+              "startedAt": {
+                "state": "value",
+                "value": "2026-12-02T18:45:55.967428Z"
+              },
+              "finishedAt": {
+                "state": "value",
+                "value": "2026-12-02T18:45:55.96765Z"
+              },
+              "durationMs": {
+                "state": "value",
+                "value": 0
+              },
+              "error": {
+                "state": "none"
+              }
+            },
+            {
+              "entryId": "step:reserve subdomain",
+              "name": "reserve subdomain",
+              "attempt": 1,
+              "outcome": {
+                "state": "value",
+                "value": "succeeded"
+              },
+              "startedAt": {
+                "state": "value",
+                "value": "2026-12-02T18:45:55.967519Z"
+              },
+              "finishedAt": {
+                "state": "value",
+                "value": "2026-12-02T18:45:55.968097Z"
+              },
+              "durationMs": {
+                "state": "value",
+                "value": 0
+              },
+              "error": {
+                "state": "none"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": {
+        "state": "value",
+        "value": {
+          "job": "database:01a23813-dec8-7768-801f-838aba00f325",
+          "attempt": 1,
+          "name": {
+            "state": "value",
+            "value": "laravel.workflow.advance.v1"
+          },
+          "queue": {
+            "state": "value",
+            "value": "default"
+          },
+          "outcome": {
+            "state": "value",
+            "value": "succeeded"
+          },
+          "finishedAt": {
+            "state": "value",
+            "value": "2026-12-02T18:45:56.993652Z"
+          },
+          "durationMs": {
+            "state": "value",
+            "value": 19
+          },
+          "error": {
+            "state": "none"
+          },
+          "runs": [
+            "01a23813-da8e-79e0-b1aa-6b15fe285bb6"
+          ],
+          "trace": {
+            "state": "unsupported",
+            "reason": "Tracing isn't configured: the application exported no trace for this, so it has no trace ID."
+          },
+          "source": "observation"
+        }
+      },
+      "advances": [
+        {
+          "workflow": "customers.onboard",
+          "outcome": {
+            "state": "value",
+            "value": "succeeded"
+          },
+          "startedAt": {
+            "state": "value",
+            "value": "2026-12-02T18:45:56.976249Z"
+          },
+          "finishedAt": {
+            "state": "value",
+            "value": "2026-12-02T18:45:56.993249Z"
+          },
+          "durationMs": {
+            "state": "value",
+            "value": 17
+          },
+          "tries": [
+            {
+              "entryId": "step:provision workspace",
+              "name": "provision workspace",
+              "attempt": 1,
+              "outcome": {
+                "state": "value",
+                "value": "failed"
+              },
+              "startedAt": {
+                "state": "value",
+                "value": "2026-12-02T18:45:56.978176Z"
+              },
+              "finishedAt": {
+                "state": "value",
+                "value": "2026-12-02T18:45:56.979152Z"
+              },
+              "durationMs": {
+                "state": "value",
+                "value": 0
+              },
+              "error": {
+                "state": "value",
+                "value": {
+                  "message": "the provisioning API answered 503 (controlled failure 1 of 2)",
+                  "firstLine": "the provisioning API answered 503 (controlled failure 1 of 2)"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": {
+        "state": "value",
+        "value": {
+          "job": "database:01a23813-e281-7aaf-9bd2-5f0b08661a65",
+          "attempt": 1,
+          "name": {
+            "state": "value",
+            "value": "laravel.workflow.advance.v1"
+          },
+          "queue": {
+            "state": "value",
+            "value": "default"
+          },
+          "outcome": {
+            "state": "value",
+            "value": "succeeded"
+          },
+          "finishedAt": {
+            "state": "value",
+            "value": "2026-12-02T18:46:02.017535Z"
+          },
+          "durationMs": {
+            "state": "value",
+            "value": 3
+          },
+          "error": {
+            "state": "none"
+          },
+          "runs": [
+            "01a23813-da8e-79e0-b1aa-6b15fe285bb6"
+          ],
+          "trace": {
+            "state": "unsupported",
+            "reason": "Tracing isn't configured: the application exported no trace for this, so it has no trace ID."
+          },
+          "source": "observation"
+        }
+      },
+      "advances": [
+        {
+          "workflow": "customers.onboard",
+          "outcome": {
+            "state": "value",
+            "value": "succeeded"
+          },
+          "startedAt": {
+            "state": "value",
+            "value": "2026-12-02T18:46:02.015044Z"
+          },
+          "finishedAt": {
+            "state": "value",
+            "value": "2026-12-02T18:46:02.017044Z"
+          },
+          "durationMs": {
+            "state": "value",
+            "value": 2
+          },
+          "tries": [
+            {
+              "entryId": "step:provision workspace",
+              "name": "provision workspace",
+              "attempt": 2,
+              "outcome": {
+                "state": "value",
+                "value": "failed"
+              },
+              "startedAt": {
+                "state": "value",
+                "value": "2026-12-02T18:46:02.014828Z"
+              },
+              "finishedAt": {
+                "state": "value",
+                "value": "2026-12-02T18:46:02.015529Z"
+              },
+              "durationMs": {
+                "state": "value",
+                "value": 0
+              },
+              "error": {
+                "state": "value",
+                "value": {
+                  "message": "the provisioning API answered 503 (controlled failure 2 of 2)",
+                  "firstLine": "the provisioning API answered 503 (controlled failure 2 of 2)"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": {
+        "state": "value",
+        "value": {
+          "job": "database:01a23813-f621-7947-bab0-ba510d195123",
+          "attempt": 1,
+          "name": {
+            "state": "unknown",
+            "reason": "No outcome was observed: the worker stopped before it settled this attempt, or the attempt is still running."
+          },
+          "queue": {
+            "state": "unknown",
+            "reason": "No outcome was observed: the worker stopped before it settled this attempt, or the attempt is still running."
+          },
+          "outcome": {
+            "state": "unknown",
+            "reason": "No outcome was observed: the worker stopped before it settled this attempt, or the attempt is still running."
+          },
+          "finishedAt": {
+            "state": "unknown",
+            "reason": "No outcome was observed: the worker stopped before it settled this attempt, or the attempt is still running."
+          },
+          "durationMs": {
+            "state": "unknown",
+            "reason": "No outcome was observed: the worker stopped before it settled this attempt, or the attempt is still running."
+          },
+          "error": {
+            "state": "unknown",
+            "reason": "No outcome was observed: the worker stopped before it settled this attempt, or the attempt is still running."
+          },
+          "runs": [
+            "01a23813-da8e-79e0-b1aa-6b15fe285bb6"
+          ],
+          "trace": {
+            "state": "unsupported",
+            "reason": "Tracing isn't configured: the application exported no trace for this, so it has no trace ID."
+          },
+          "source": "observation"
+        }
+      },
+      "advances": [
+        {
+          "workflow": "customers.onboard",
+          "outcome": {
+            "state": "unknown",
+            "reason": "The advance didn't end: its worker stopped first."
+          },
+          "startedAt": {
+            "state": "unknown",
+            "reason": "Spinto records an advance when it ends, with how long it took."
+          },
+          "finishedAt": {
+            "state": "unknown",
+            "reason": "The advance didn't end: its worker stopped first."
+          },
+          "durationMs": {
+            "state": "unknown",
+            "reason": "The advance didn't end: its worker stopped first."
+          },
+          "tries": [
+            {
+              "entryId": "step:provision workspace",
+              "name": "provision workspace",
+              "attempt": 3,
+              "outcome": {
+                "state": "value",
+                "value": "succeeded"
+              },
+              "startedAt": {
+                "state": "value",
+                "value": "2026-12-02T18:46:12.051294Z"
+              },
+              "finishedAt": {
+                "state": "value",
+                "value": "2026-12-02T18:46:12.051881Z"
+              },
+              "durationMs": {
+                "state": "value",
+                "value": 0
+              },
+              "error": {
+                "state": "none"
+              }
+            },
+            {
+              "entryId": "step:build welcome pack",
+              "name": "build welcome pack",
+              "attempt": 1,
+              "outcome": {
+                "state": "value",
+                "value": "interrupted"
+              },
+              "startedAt": {
+                "state": "value",
+                "value": "2026-12-02T18:46:12.0524Z"
+              },
+              "finishedAt": {
+                "state": "unknown",
+                "reason": "The worker stopped before the try ended."
+              },
+              "durationMs": {
+                "state": "unknown",
+                "reason": "The worker stopped before the try ended."
+              },
+              "error": {
+                "state": "none"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": {
+        "state": "value",
+        "value": {
+          "job": "database:01a23813-f621-7947-bab0-ba510d195123",
+          "attempt": 2,
+          "name": {
+            "state": "value",
+            "value": "laravel.workflow.advance.v1"
+          },
+          "queue": {
+            "state": "value",
+            "value": "default"
+          },
+          "outcome": {
+            "state": "value",
+            "value": "succeeded"
+          },
+          "finishedAt": {
+            "state": "value",
+            "value": "2026-12-02T18:47:32.231478Z"
+          },
+          "durationMs": {
+            "state": "value",
+            "value": 20009
+          },
+          "error": {
+            "state": "none"
+          },
+          "runs": [
+            "01a23813-da8e-79e0-b1aa-6b15fe285bb6"
+          ],
+          "trace": {
+            "state": "unsupported",
+            "reason": "Tracing isn't configured: the application exported no trace for this, so it has no trace ID."
+          },
+          "source": "observation"
+        }
+      },
+      "advances": [
+        {
+          "workflow": "customers.onboard",
+          "outcome": {
+            "state": "value",
+            "value": "succeeded"
+          },
+          "startedAt": {
+            "state": "value",
+            "value": "2026-12-02T18:47:12.224431Z"
+          },
+          "finishedAt": {
+            "state": "value",
+            "value": "2026-12-02T18:47:32.230431Z"
+          },
+          "durationMs": {
+            "state": "value",
+            "value": 20006
+          },
+          "tries": [
+            {
+              "entryId": "step:build welcome pack",
+              "name": "build welcome pack",
+              "attempt": 1,
+              "outcome": {
+                "state": "value",
+                "value": "succeeded"
+              },
+              "startedAt": {
+                "state": "value",
+                "value": "2026-12-02T18:47:12.224436Z"
+              },
+              "finishedAt": {
+                "state": "value",
+                "value": "2026-12-02T18:47:32.227256Z"
+              },
+              "durationMs": {
+                "state": "value",
+                "value": 20002
+              },
+              "error": {
+                "state": "none"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": {
+        "state": "value",
+        "value": {
+          "job": "database:01a23815-5686-7911-b4bc-3892b0b3f5e0",
+          "attempt": 1,
+          "name": {
+            "state": "value",
+            "value": "laravel.workflow.advance.v1"
+          },
+          "queue": {
+            "state": "value",
+            "value": "default"
+          },
+          "outcome": {
+            "state": "value",
+            "value": "succeeded"
+          },
+          "finishedAt": {
+            "state": "value",
+            "value": "2026-12-02T18:47:42.267207Z"
+          },
+          "durationMs": {
+            "state": "value",
+            "value": 6
+          },
+          "error": {
+            "state": "none"
+          },
+          "runs": [
+            "01a23813-da8e-79e0-b1aa-6b15fe285bb6"
+          ],
+          "trace": {
+            "state": "unsupported",
+            "reason": "Tracing isn't configured: the application exported no trace for this, so it has no trace ID."
+          },
+          "source": "observation"
+        }
+      },
+      "advances": [
+        {
+          "workflow": "customers.onboard",
+          "outcome": {
+            "state": "value",
+            "value": "succeeded"
+          },
+          "startedAt": {
+            "state": "value",
+            "value": "2026-12-02T18:47:42.262857Z"
+          },
+          "finishedAt": {
+            "state": "value",
+            "value": "2026-12-02T18:47:42.266857Z"
+          },
+          "durationMs": {
+            "state": "value",
+            "value": 4
+          },
+          "tries": [
+            {
+              "entryId": "step:send welcome email",
+              "name": "send welcome email",
+              "attempt": 1,
+              "outcome": {
+                "state": "value",
+                "value": "succeeded"
+              },
+              "startedAt": {
+                "state": "value",
+                "value": "2026-12-02T18:47:42.263377Z"
+              },
+              "finishedAt": {
+                "state": "value",
+                "value": "2026-12-02T18:47:42.26393Z"
+              },
+              "durationMs": {
+                "state": "value",
+                "value": 0
+              },
+              "error": {
+                "state": "none"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "runId": "01a23813-da8e-79e0-b1aa-6b15fe285bb6",
+      "workflow": "customers.onboard",
+      "job": "database:01a23813-da8f-7442-a87f-d910595a20ff",
+      "jobAttempt": 1,
+      "advancedAt": {
+        "state": "value",
+        "value": "2026-12-02T18:45:55.971101Z"
+      },
+      "advanceOutcome": {
+        "state": "value",
+        "value": "succeeded"
+      },
+      "jobOutcome": {
+        "state": "value",
+        "value": "succeeded"
+      },
+      "source": "observation"
+    },
+    {
+      "runId": "01a23813-da8e-79e0-b1aa-6b15fe285bb6",
+      "workflow": "customers.onboard",
+      "job": "database:01a23813-dec8-7768-801f-838aba00f325",
+      "jobAttempt": 1,
+      "advancedAt": {
+        "state": "value",
+        "value": "2026-12-02T18:45:56.993249Z"
+      },
+      "advanceOutcome": {
+        "state": "value",
+        "value": "succeeded"
+      },
+      "jobOutcome": {
+        "state": "value",
+        "value": "succeeded"
+      },
+      "source": "observation"
+    },
+    {
+      "runId": "01a23813-da8e-79e0-b1aa-6b15fe285bb6",
+      "workflow": "customers.onboard",
+      "job": "database:01a23813-e281-7aaf-9bd2-5f0b08661a65",
+      "jobAttempt": 1,
+      "advancedAt": {
+        "state": "value",
+        "value": "2026-12-02T18:46:02.017044Z"
+      },
+      "advanceOutcome": {
+        "state": "value",
+        "value": "succeeded"
+      },
+      "jobOutcome": {
+        "state": "value",
+        "value": "succeeded"
+      },
+      "source": "observation"
+    },
+    {
+      "runId": "01a23813-da8e-79e0-b1aa-6b15fe285bb6",
+      "workflow": "customers.onboard",
+      "job": "database:01a23813-f621-7947-bab0-ba510d195123",
+      "jobAttempt": 1,
+      "advancedAt": {
+        "state": "unknown",
+        "reason": "The advance didn't end: its worker stopped first, or it is still running."
+      },
+      "advanceOutcome": {
+        "state": "unknown",
+        "reason": "The advance didn't end: its worker stopped first, or it is still running."
+      },
+      "jobOutcome": {
+        "state": "unknown",
+        "reason": "No outcome was observed: the worker stopped before it settled this attempt, or the attempt is still running."
+      },
+      "source": "observation"
+    },
+    {
+      "runId": "01a23813-da8e-79e0-b1aa-6b15fe285bb6",
+      "workflow": "customers.onboard",
+      "job": "database:01a23813-f621-7947-bab0-ba510d195123",
+      "jobAttempt": 2,
+      "advancedAt": {
+        "state": "value",
+        "value": "2026-12-02T18:47:32.230431Z"
+      },
+      "advanceOutcome": {
+        "state": "value",
+        "value": "succeeded"
+      },
+      "jobOutcome": {
+        "state": "value",
+        "value": "succeeded"
+      },
+      "source": "observation"
+    },
+    {
+      "runId": "01a23813-da8e-79e0-b1aa-6b15fe285bb6",
+      "workflow": "customers.onboard",
+      "job": "database:01a23815-5686-7911-b4bc-3892b0b3f5e0",
+      "jobAttempt": 1,
+      "advancedAt": {
+        "state": "value",
+        "value": "2026-12-02T18:47:42.266857Z"
+      },
+      "advanceOutcome": {
+        "state": "value",
+        "value": "succeeded"
+      },
+      "jobOutcome": {
+        "state": "value",
+        "value": "succeeded"
+      },
+      "source": "observation"
+    }
+  ],
+  "gaps": [],
+  "provenance": {
+    "source": "observation",
+    "store": "spinto",
+    "connection": null,
+    "table": "spinto_observations",
+    "key": "subject=01a23813-da8e-79e0-b1aa-6b15fe285bb6",
+    "readAt": "2026-12-02T18:47:46.512051Z"
+  }
+}

@@ -1,0 +1,25 @@
+{
+    "name": "dayemsiddiqui/spinto-php",
+    "description": "A read-only Laravel dashboard for Durable Workflow runs, retries, waits and queues.",
+    "keywords": ["laravel", "durable-workflow", "monitoring", "dashboard", "queues", "spinto"],
+    "homepage": "https://github.com/dayemsiddiqui/spinto-php",
+    "support": {
+        "issues": "https://github.com/dayemsiddiqui/spinto-php/issues",
+        "source": "https://github.com/dayemsiddiqui/spinto-php"
+    },
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0 || ^13.0",
+        "durable-workflow/workflow": "^2.0.11"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.5 || ^12.0 || ^13.0"
+    },
+    "autoload": { "psr-4": { "Spinto\\": "src/" } },
+    "autoload-dev": { "psr-4": { "Spinto\\Tests\\": "tests/", "Spinto\\Demo\\": "demo/" } },
+    "extra": { "laravel": { "providers": ["Spinto\\SpintoServiceProvider"] } },
+    "scripts": { "test": "phpunit", "bundle": "@php tools/bundle.php" }
+}

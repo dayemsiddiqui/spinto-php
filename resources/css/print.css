@@ -1,0 +1,227 @@
+/*
+ * Reports on paper (SPEC R83): US Letter, the light theme, page numbers in the bottom margin, and tables that break
+ * between rows with their header repeated on each page. The report pages (resources/js/pages/Reports) draw the
+ * dashboard's own components inside `[data-report]`; these rules only adjust them for print.
+ */
+
+@page {
+    size: letter;
+    margin: 0.6in 0.6in 0.75in;
+
+    @bottom-left {
+        content: 'Spinto';
+        font-family:
+            ui-sans-serif,
+            system-ui,
+            -apple-system,
+            'Segoe UI',
+            Roboto,
+            'Helvetica Neue',
+            Arial,
+            sans-serif;
+        font-size: 8pt;
+        color: #71717a;
+    }
+
+    @bottom-right {
+        content: 'Page ' counter(page) ' of ' counter(pages);
+        font-family:
+            ui-sans-serif,
+            system-ui,
+            -apple-system,
+            'Segoe UI',
+            Roboto,
+            'Helvetica Neue',
+            Arial,
+            sans-serif;
+        font-size: 8pt;
+        color: #71717a;
+    }
+}
+
+/*
+ * A report is light whatever the viewer's system theme or appearance setting: that setting writes `color-scheme` on
+ * <html>, and a dark scheme makes Chromium paint every sheet's margins black under the light report.
+ */
+:root:has([data-report-layout]) {
+    color-scheme: light !important;
+    background: #ffffff;
+}
+
+/* The list reports (runs, failures, waiting, queues): the same Letter sheet, turned, so wide tables keep every column. */
+@page landscape {
+    size: letter landscape;
+}
+
+/*
+ * A table fits the sheet: drawn at seven eighths of the dashboard's size, as printed tables usually are, its columns
+ * sized to what they hold and its words wrapped at spaces, so nothing is cut short and Chromium never shrinks a whole
+ * page to fit one wide table.
+ */
+[data-report] [data-ui-table] {
+    table-layout: auto;
+    white-space: normal;
+    zoom: 0.875;
+}
+
+/* The list reports' tables carry up to nine columns: about 8pt, as dense printed tables are. */
+[data-report-page='landscape'] [data-ui-table] {
+    zoom: 0.8;
+}
+
+[data-report] [data-ui-table] td {
+    overflow-wrap: break-word;
+}
+
+/* A column heading stays on one line, as short as the row it heads. */
+[data-report] [data-ui-table] th {
+    white-space: nowrap;
+}
+
+/*
+ * Paper has no hover and nothing to expand, so a report never ends text in "…": text the dashboard truncates wraps
+ * instead, and an identifier prints whole, from the full value it already carries for screen readers.
+ */
+[data-report] .truncate {
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
+    overflow-wrap: break-word;
+}
+
+/*
+ * Whole IDs and errors share a table's width: cells padded more tightly than on screen, an ID on two lines rather than
+ * four, and an error in a column wide enough to read.
+ */
+[data-report] [data-ui-table] :is(td, th) {
+    padding-inline: 0.375rem;
+}
+
+[data-report] [data-ui-table] :is(td, th):first-child {
+    padding-inline-start: 0;
+}
+
+[data-report] [data-ui-table] [data-identifier] {
+    min-width: 19ch;
+}
+
+/* On screen, the ID's copy button keeps its size however narrow the column; on paper it doesn't print. */
+[data-report] [data-ui-table] [data-identifier] > [data-ui-button] {
+    flex-shrink: 0;
+}
+
+[data-report] [data-ui-table] [data-error] {
+    min-width: 10rem;
+}
+
+[data-report] [data-identifier] [aria-hidden='true'] {
+    display: none;
+}
+
+[data-report] [data-identifier] .sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
+}
+
+/* A report doesn't navigate: the run page's breadcrumbs and its read-only actions stay on the run page. */
+[data-report] [data-ui-breadcrumbs],
+[data-report] [role='group'][aria-label='Run actions, read-only'] {
+    display: none;
+}
+
+@media print {
+    /* The whole document, so nothing after the sheet (a toast region, a portal) opens a page of another size. */
+    body:has([data-report-page='landscape']) {
+        page: landscape;
+    }
+
+    /*
+     * A section's heading and a table's column headings stay with the first row below them. Only when something
+     * follows: a section that is all heading and chart would pass the avoid on to the next section's start, and
+     * Chromium would then part that section's heading from its chart.
+     */
+    [data-report-section] > :first-child:not(:last-child),
+    [data-report] [data-ui-columns] {
+        break-after: avoid;
+    }
+
+    [data-report] [data-ui-table] tbody tr:first-child {
+        break-before: avoid;
+    }
+
+    html {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    html,
+    body {
+        background: #ffffff;
+    }
+
+    /* Tables print whole: no scroll box, no height limit, and text that wraps instead of running off the page. */
+    [data-report] [data-ui-table-bleed],
+    [data-report] [data-ui-table-bleed] > div {
+        max-height: none;
+        overflow: visible;
+    }
+
+    [data-report] [data-ui-columns] {
+        display: table-header-group;
+        position: static;
+    }
+
+    [data-report] tr,
+    [data-report] figure,
+    [data-report] li {
+        break-inside: avoid;
+    }
+
+    /* A card or table a page break splits is closed on both sides: each part keeps its border, corners and padding. */
+    [data-report] * {
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+    }
+
+    [data-report] h1,
+    [data-report] h2,
+    [data-report] h3,
+    [data-report] :is(h1, h2, h3) + [data-ui-text] {
+        break-after: avoid;
+    }
+
+    /*
+     * A payload prints whole, every level open: its lines wrap instead of scrolling sideways, and it continues on the
+     * next page line by line, so its title and first lines share a page. A scroll box would print as one block.
+     */
+    [data-report] [data-json-tree] {
+        overflow: visible;
+    }
+
+    /* A payload's title and size stay with its value: one that fits a page moves to the next page whole. */
+    [data-report] section:has(> [data-json-tree]) {
+        break-inside: avoid;
+    }
+
+    [data-report] [data-json-tree] .whitespace-nowrap {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* Buttons do nothing on paper: copying, expanding, opening Cloud. What they act on still prints. */
+    [data-report] [data-ui-button] {
+        display: none;
+    }
+
+    /* Links print as text; the report already names what each one points at. */
+    [data-report] a {
+        color: inherit;
+        text-decoration: none;
+    }
+}

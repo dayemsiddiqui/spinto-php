@@ -1,0 +1,185 @@
+{
+  "items": [
+    {
+      "job": "database:01a23815-5686-7911-b4bc-3892b0b3f5e0",
+      "attempt": 1,
+      "name": {
+        "state": "value",
+        "value": "laravel.workflow.advance.v1"
+      },
+      "queue": {
+        "state": "value",
+        "value": "default"
+      },
+      "outcome": {
+        "state": "value",
+        "value": "succeeded"
+      },
+      "finishedAt": {
+        "state": "value",
+        "value": "2026-12-02T18:47:42.267207Z"
+      },
+      "durationMs": {
+        "state": "value",
+        "value": 6
+      },
+      "error": {
+        "state": "none"
+      },
+      "runs": [
+        "01a23813-da8e-79e0-b1aa-6b15fe285bb6"
+      ],
+      "trace": {
+        "state": "unsupported",
+        "reason": "Tracing isn't configured: the application exported no trace for this, so it has no trace ID."
+      },
+      "source": "observation"
+    },
+    {
+      "job": "database:01a23813-f621-7947-bab0-ba510d195123",
+      "attempt": 2,
+      "name": {
+        "state": "value",
+        "value": "laravel.workflow.advance.v1"
+      },
+      "queue": {
+        "state": "value",
+        "value": "default"
+      },
+      "outcome": {
+        "state": "value",
+        "value": "succeeded"
+      },
+      "finishedAt": {
+        "state": "value",
+        "value": "2026-12-02T18:47:32.231478Z"
+      },
+      "durationMs": {
+        "state": "value",
+        "value": 20009
+      },
+      "error": {
+        "state": "none"
+      },
+      "runs": [
+        "01a23813-da8e-79e0-b1aa-6b15fe285bb6"
+      ],
+      "trace": {
+        "state": "unsupported",
+        "reason": "Tracing isn't configured: the application exported no trace for this, so it has no trace ID."
+      },
+      "source": "observation"
+    },
+    {
+      "job": "database:01a23813-e281-7aaf-9bd2-5f0b08661a65",
+      "attempt": 1,
+      "name": {
+        "state": "value",
+        "value": "laravel.workflow.advance.v1"
+      },
+      "queue": {
+        "state": "value",
+        "value": "default"
+      },
+      "outcome": {
+        "state": "value",
+        "value": "succeeded"
+      },
+      "finishedAt": {
+        "state": "value",
+        "value": "2026-12-02T18:46:02.017535Z"
+      },
+      "durationMs": {
+        "state": "value",
+        "value": 3
+      },
+      "error": {
+        "state": "none"
+      },
+      "runs": [
+        "01a23813-da8e-79e0-b1aa-6b15fe285bb6"
+      ],
+      "trace": {
+        "state": "unsupported",
+        "reason": "Tracing isn't configured: the application exported no trace for this, so it has no trace ID."
+      },
+      "source": "observation"
+    },
+    {
+      "job": "database:01a23813-dec8-7768-801f-838aba00f325",
+      "attempt": 1,
+      "name": {
+        "state": "value",
+        "value": "laravel.workflow.advance.v1"
+      },
+      "queue": {
+        "state": "value",
+        "value": "default"
+      },
+      "outcome": {
+        "state": "value",
+        "value": "succeeded"
+      },
+      "finishedAt": {
+        "state": "value",
+        "value": "2026-12-02T18:45:56.993652Z"
+      },
+      "durationMs": {
+        "state": "value",
+        "value": 19
+      },
+      "error": {
+        "state": "none"
+      },
+      "runs": [
+        "01a23813-da8e-79e0-b1aa-6b15fe285bb6"
+      ],
+      "trace": {
+        "state": "unsupported",
+        "reason": "Tracing isn't configured: the application exported no trace for this, so it has no trace ID."
+      },
+      "source": "observation"
+    },
+    {
+      "job": "database:01a23813-da8f-7442-a87f-d910595a20ff",
+      "attempt": 1,
+      "name": {
+        "state": "value",
+        "value": "laravel.workflow.advance.v1"
+      },
+      "queue": {
+        "state": "value",
+        "value": "default"
+      },
+      "outcome": {
+        "state": "value",
+        "value": "succeeded"
+      },
+      "finishedAt": {
+        "state": "value",
+        "value": "2026-12-02T18:45:55.971705Z"
+      },
+      "durationMs": {
+        "state": "value",
+        "value": 8
+      },
+      "error": {
+        "state": "none"
+      },
+      "runs": [
+        "01a23813-da8e-79e0-b1aa-6b15fe285bb6"
+      ],
+      "trace": {
+        "state": "unsupported",
+        "reason": "Tracing isn't configured: the application exported no trace for this, so it has no trace ID."
+      },
+      "source": "observation"
+    }
+  ],
+  "perPage": 25,
+  "nextCursor": null,
+  "total": {
+    "state": "unsupported",
+    "reason": "Spinto doesn't count job attempts; follow nextCursor to page through them"
+  }
+}

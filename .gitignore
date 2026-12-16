@@ -1,0 +1,10 @@
+/build/
+/vendor/
+/node_modules/
+/.phpunit.cache/
+/.phpunit.result.cache
+/demo/storage/
+/demo/bootstrap/cache/
+/demo/*.sqlite*
+.DS_Store
+.env
