@@ -181,9 +181,10 @@ final class DashboardTest extends TestCase
             id INTEGER PRIMARY KEY AUTOINCREMENT, queue TEXT NOT NULL, payload TEXT NOT NULL,
             attempts INTEGER NOT NULL, reserved_at INTEGER, available_at INTEGER NOT NULL, created_at INTEGER NOT NULL
         )');
+        // PHP before 8.4 cannot switch workflow fibers inside PendingCommand's destructor.
         $drain = fn () => $this->artisan('queue:work', [
             '--stop-when-empty' => true, '--sleep' => 0, '--timeout' => 0, '--max-time' => 10, '--tries' => 1,
-        ])->assertExitCode(0);
+        ])->assertExitCode(0)->run();
         $workflow = WorkflowStub::make(ReviewOrder::class);
         $workflow->start(['A', 'B']);
         $id = $workflow->currentRunId();
