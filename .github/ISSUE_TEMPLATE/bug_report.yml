@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a reproducible problem with the dashboard or Laravel integration.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic data. Leave out credentials, private URLs, and workflow payloads.
+        [Report vulnerabilities privately](https://github.com/dayemsiddiqui/spinto-php/security/advisories/new).
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Include what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A minimal example or steps using the local demo are especially helpful.
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Environment
+      description: Include Spinto PHP, Laravel, Durable Workflow, PHP, and the storage reader (v1 or v2). For display issues, include the browser.
+    validations:
+      required: true
